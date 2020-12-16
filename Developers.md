@@ -1,0 +1,1 @@
+Notes on PHP  classes and JS scripts.
