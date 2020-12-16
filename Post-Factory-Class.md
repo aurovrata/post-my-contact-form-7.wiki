@@ -16,10 +16,21 @@ Handled by function **`create_cf7_post_type()`**
 
 Once a post is created its registration properties are stored as meta fields in the `wpcf7_contact_form` post form it is mapped to as meta-fields.
 
+* `_cf7_2_post-` prefixed, these store the post/taxonomy registration parameters.
+* `cf7_2_post_map-` prefixed, these store the form fields mapped to the post fields (title/content/excerpt/author/slug)
+* `cf7_2_post_map_meta-` prefixed, these store the form fields mapped to post meta-fields.
+* `cf7_2_post_map_taxonomy-` prefixed, these store the form fields mapped to taxonomies.
+
 ### Registering all posts created by the plugin on `init`
 
 All posts created by the factory need to be registered for each WordPress request as these are now an integral part of the setup.
 
-The function `Cf7_2_Post_Factory::register_cf7_post_maps` is hooked on `init`.
+The function **`Cf7_2_Post_Factory::register_cf7_post_maps`** is hooked on `init`.
 
 It fetches all the created posts by calling `Cf7_2_Post_Factory::get_mapped_post_types` which returns a list of post IDs corresponding to `wpcf7_contact_form post` that are mapped to posts that have been created by the factory.
+
+For each form IDs a factory object is initialised `Cf7_2_Post_System::get_factory($post_id)`, which will fetch all the meta-fields associated with the mapping parameters `Cf7_2_Post_Factory::load_post_mapping`.
+
+**NOTE: In v5** 
+
+- `Cf7_2_Post_System` class should be removed altogether, and its functionality integrated into the `Cf7_2_Post_Factory`
