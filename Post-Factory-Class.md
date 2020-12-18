@@ -31,6 +31,20 @@ It fetches all the created posts by calling `Cf7_2_Post_Factory::get_mapped_post
 
 For each form IDs a factory object is initialised `Cf7_2_Post_System::get_factory($post_id)`, which will fetch all the meta-fields associated with the mapping parameters `Cf7_2_Post_Factory::load_post_mapping`.
 
-**NOTE: In v5** 
+**TODO/v5.0** - `Cf7_2_Post_System` class should be removed altogether, and its functionality integrated into the `Cf7_2_Post_Factory`
 
-- `Cf7_2_Post_System` class should be removed altogether, and its functionality integrated into the `Cf7_2_Post_Factory`
+# Saving form mappings
+
+The mapping edit is currently done using a custom page,
+
+`wp-admin/admin.php?page=map_cf7_2_post&id=135&action=edit`
+
+**TODO/v5.0** - move this to a tab/panel in the form editing page using the CF7 plugin `wpcf7_editor_panels` hook.
+
+**TODO/v5.0** - remove the `assets/cf-admin-table/` in order to simplify the plugin.
+
+Moving the map edit functionality to the form edit page will make the process more intuitive and accessible, furthermore, the additional files `assets/cf-admin-table/` which re-draw the CF7 form table to use the WP core `wp-admin/post.php` file can be removed to ease the maintenance of the plugin.
+
+
+
+
